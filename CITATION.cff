@@ -18,3 +18,16 @@ keywords:
   - machine translation
   - ORACC
   - benchmark
+date-released: 2026-12-16
+doi: "10.5281/zenodo.25284139"
+preferred-citation:
+  type: unpublished
+  title: "A cluster-disjoint benchmark for Akkadian–English translation, and an open 4B reader"
+  authors:
+    - given-names: Julius
+      family-names: Chandler
+      affiliation: XTT
+      orcid: "https://orcid.org/0009-0002-4023-0380"
+  doi: "10.5281/zenodo.25284139"
+  url: "https://doi.org/10.5281/zenodo.25284139"
+  year: 2026

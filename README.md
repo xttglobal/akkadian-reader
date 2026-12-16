@@ -1,7 +1,7 @@
 # Akkadian Reader
 
 Paper: *A cluster-disjoint benchmark for Akkadian–English translation, and an open 4B reader*
-(link to be added).
+([doi:10.5281/zenodo.25284139](https://doi.org/10.5281/zenodo.25284139)).
 
 Julius Chandler, XTT. The model, results and code in the paper and in this repository were produced by AI
 systems in research directed by the author at XTT.
