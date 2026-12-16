@@ -1,0 +1,2410 @@
+{
+ "note": "Values computed by python -m eval.report from eval/data (chrF++, 1,000 cluster resamples, seed 0). With 'against', 'diff' is the against-system minus this system, same draws.",
+ "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+ "checks": [
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "overall",
+   "system": "reader",
+   "against": null,
+   "items": 14496,
+   "clusters": 1470,
+   "chrf": {
+    "point": 61.47751060700423,
+    "lower": 59.134225105620665,
+    "upper": 63.75228152135807
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "overall",
+   "system": "tm",
+   "against": "reader",
+   "items": 14496,
+   "clusters": 1470,
+   "chrf": {
+    "point": 33.74024423050073,
+    "lower": 31.785180195242972,
+    "upper": 35.519477045141976
+   },
+   "against_point": 61.47751060700423,
+   "diff": {
+    "point": 27.7372663765035,
+    "lower": 26.644992944155618,
+    "upper": 28.794751004225038
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "novel",
+   "system": "reader",
+   "against": null,
+   "items": 3578,
+   "clusters": 840,
+   "chrf": {
+    "point": 46.429148116240256,
+    "lower": 44.685860270722046,
+    "upper": 48.16428435596964
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "novel",
+   "system": "tm",
+   "against": "reader",
+   "items": 3578,
+   "clusters": 840,
+   "chrf": {
+    "point": 18.996386203068187,
+    "lower": 17.195449576564886,
+    "upper": 21.159861684593746
+   },
+   "against_point": 46.429148116240256,
+   "diff": {
+    "point": 27.43276191317207,
+    "lower": 26.24920256117932,
+    "upper": 28.622829513474883
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:<0.378",
+   "system": "reader",
+   "against": null,
+   "items": 3741,
+   "clusters": 881,
+   "chrf": {
+    "point": 46.442724177162766,
+    "lower": 44.768203248224744,
+    "upper": 48.11202140384167
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:<0.378",
+   "system": "tm",
+   "against": "reader",
+   "items": 3741,
+   "clusters": 881,
+   "chrf": {
+    "point": 19.179814948515286,
+    "lower": 17.291805997794413,
+    "upper": 21.143112999986315
+   },
+   "against_point": 46.442724177162766,
+   "diff": {
+    "point": 27.26290922864748,
+    "lower": 26.149705256446897,
+    "upper": 28.52669837371827
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:0.378-0.540",
+   "system": "reader",
+   "against": null,
+   "items": 3855,
+   "clusters": 1071,
+   "chrf": {
+    "point": 63.13058754905813,
+    "lower": 61.045524533586416,
+    "upper": 65.2148325116916
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:0.378-0.540",
+   "system": "tm",
+   "against": "reader",
+   "items": 3855,
+   "clusters": 1071,
+   "chrf": {
+    "point": 31.728915442477774,
+    "lower": 30.502078093052656,
+    "upper": 33.06421120765636
+   },
+   "against_point": 63.13058754905813,
+   "diff": {
+    "point": 31.401672106580353,
+    "lower": 29.7981616062143,
+    "upper": 33.063190391019766
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:0.540-0.744",
+   "system": "reader",
+   "against": null,
+   "items": 3667,
+   "clusters": 952,
+   "chrf": {
+    "point": 77.27747601518887,
+    "lower": 75.23692232216993,
+    "upper": 79.20419298986769
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:0.540-0.744",
+   "system": "tm",
+   "against": "reader",
+   "items": 3667,
+   "clusters": 952,
+   "chrf": {
+    "point": 47.40307342107567,
+    "lower": 46.14281429520577,
+    "upper": 48.925356944576784
+   },
+   "against_point": 77.27747601518887,
+   "diff": {
+    "point": 29.8744025941132,
+    "lower": 27.872166710211573,
+    "upper": 31.833798307925825
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:>=0.744",
+   "system": "reader",
+   "against": null,
+   "items": 2957,
+   "clusters": 874,
+   "chrf": {
+    "point": 82.99782468684428,
+    "lower": 81.55787756055403,
+    "upper": 84.2654690167377
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:>=0.744",
+   "system": "tm",
+   "against": "reader",
+   "items": 2957,
+   "clusters": 874,
+   "chrf": {
+    "point": 64.45623045828148,
+    "lower": 62.914294503049504,
+    "upper": 65.87121564368897
+   },
+   "against_point": 82.99782468684428,
+   "diff": {
+    "point": 18.5415942285628,
+    "lower": 17.27728799539614,
+    "upper": 19.801595328076214
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:no_neighbour",
+   "system": "reader",
+   "against": null,
+   "items": 276,
+   "clusters": 132,
+   "chrf": {
+    "point": 79.87508580179833,
+    "lower": 69.70514888544196,
+    "upper": 88.0465938955839
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "similarity:no_neighbour",
+   "system": "tm",
+   "against": "reader",
+   "items": 276,
+   "clusters": 132,
+   "chrf": {
+    "point": 0.0,
+    "lower": 0.0,
+    "upper": 0.0
+   },
+   "against_point": 79.87508580179833,
+   "diff": {
+    "point": 79.87508580179833,
+    "lower": 69.70514888544196,
+    "upper": 88.0465938955839
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Old Babylonian and Old Assyrian",
+   "system": "reader",
+   "against": null,
+   "items": 122,
+   "clusters": 40,
+   "chrf": {
+    "point": 73.12782469101504,
+    "lower": 66.39919970915443,
+    "upper": 80.67775877894836
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Old Babylonian and Old Assyrian",
+   "system": "tm",
+   "against": "reader",
+   "items": 122,
+   "clusters": 40,
+   "chrf": {
+    "point": 56.650462284373795,
+    "lower": 48.90131736484204,
+    "upper": 64.83326202583407
+   },
+   "against_point": 73.12782469101504,
+   "diff": {
+    "point": 16.47736240664124,
+    "lower": 9.791881435966326,
+    "upper": 23.324290772766897
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Middle Babylonian",
+   "system": "reader",
+   "against": null,
+   "items": 506,
+   "clusters": 110,
+   "chrf": {
+    "point": 52.461268900848644,
+    "lower": 49.95364215767259,
+    "upper": 55.3742841879189
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Middle Babylonian",
+   "system": "tm",
+   "against": "reader",
+   "items": 506,
+   "clusters": 110,
+   "chrf": {
+    "point": 28.32312184406843,
+    "lower": 25.570763212377013,
+    "upper": 31.265823944832686
+   },
+   "against_point": 52.461268900848644,
+   "diff": {
+    "point": 24.138147056780213,
+    "lower": 21.720851504099606,
+    "upper": 26.526170623360034
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Middle Assyrian",
+   "system": "reader",
+   "against": null,
+   "items": 1465,
+   "clusters": 210,
+   "chrf": {
+    "point": 56.46856314754286,
+    "lower": 51.34858526593497,
+    "upper": 66.03959370361298
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Middle Assyrian",
+   "system": "tm",
+   "against": "reader",
+   "items": 1465,
+   "clusters": 210,
+   "chrf": {
+    "point": 29.197217390258924,
+    "lower": 24.32869485440141,
+    "upper": 36.481486626436066
+   },
+   "against_point": 56.46856314754286,
+   "diff": {
+    "point": 27.271345757283935,
+    "lower": 25.924456908398163,
+    "upper": 30.110925733707514
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Neo-Assyrian",
+   "system": "reader",
+   "against": null,
+   "items": 7188,
+   "clusters": 778,
+   "chrf": {
+    "point": 58.482791996097596,
+    "lower": 56.79812131806193,
+    "upper": 60.3333685684109
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Neo-Assyrian",
+   "system": "tm",
+   "against": "reader",
+   "items": 7188,
+   "clusters": 778,
+   "chrf": {
+    "point": 31.193720572537604,
+    "lower": 29.37784112998975,
+    "upper": 33.17737783757395
+   },
+   "against_point": 58.482791996097596,
+   "diff": {
+    "point": 27.289071423559992,
+    "lower": 26.33558745901722,
+    "upper": 28.344741071060387
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Neo-Babylonian and Achaemenid",
+   "system": "reader",
+   "against": null,
+   "items": 1045,
+   "clusters": 140,
+   "chrf": {
+    "point": 61.04134968414804,
+    "lower": 56.085969207228366,
+    "upper": 65.4525214351502
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Neo-Babylonian and Achaemenid",
+   "system": "tm",
+   "against": "reader",
+   "items": 1045,
+   "clusters": 140,
+   "chrf": {
+    "point": 36.37555067290119,
+    "lower": 31.856859329003054,
+    "upper": 41.361038690796164
+   },
+   "against_point": 61.04134968414804,
+   "diff": {
+    "point": 24.665799011246847,
+    "lower": 21.26257730020928,
+    "upper": 27.994900771949105
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Hellenistic and Parthian",
+   "system": "reader",
+   "against": null,
+   "items": 1714,
+   "clusters": 70,
+   "chrf": {
+    "point": 75.99951271498426,
+    "lower": 68.96607384197944,
+    "upper": 82.29194680800963
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Hellenistic and Parthian",
+   "system": "tm",
+   "against": "reader",
+   "items": 1714,
+   "clusters": 70,
+   "chrf": {
+    "point": 42.596135351551915,
+    "lower": 38.032999563411046,
+    "upper": 47.096747417513384
+   },
+   "against_point": 75.99951271498426,
+   "diff": {
+    "point": 33.40337736343235,
+    "lower": 29.84216757269981,
+    "upper": 36.73121837985187
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Other or undated",
+   "system": "reader",
+   "against": null,
+   "items": 2456,
+   "clusters": 123,
+   "chrf": {
+    "point": 64.77961546480579,
+    "lower": 56.561248273397005,
+    "upper": 71.51600355799425
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "period:Other or undated",
+   "system": "tm",
+   "against": "reader",
+   "items": 2456,
+   "clusters": 123,
+   "chrf": {
+    "point": 36.36402592231076,
+    "lower": 31.61341720779277,
+    "upper": 40.77817416577774
+   },
+   "against_point": 64.77961546480579,
+   "diff": {
+    "point": 28.415589542495027,
+    "lower": 24.273691363454617,
+    "upper": 32.126071203656394
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:letter",
+   "system": "reader",
+   "against": null,
+   "items": 2014,
+   "clusters": 333,
+   "chrf": {
+    "point": 51.01843452594046,
+    "lower": 49.894811415534086,
+    "upper": 52.26761599317907
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:letter",
+   "system": "tm",
+   "against": "reader",
+   "items": 2014,
+   "clusters": 333,
+   "chrf": {
+    "point": 23.224676673380902,
+    "lower": 21.78364253251326,
+    "upper": 24.84301161953644
+   },
+   "against_point": 51.01843452594046,
+   "diff": {
+    "point": 27.793757852559555,
+    "lower": 26.52407444095517,
+    "upper": 28.96005405308189
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:administrative",
+   "system": "reader",
+   "against": null,
+   "items": 4526,
+   "clusters": 499,
+   "chrf": {
+    "point": 67.08779131173347,
+    "lower": 64.94059596801513,
+    "upper": 69.1759658308029
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:administrative",
+   "system": "tm",
+   "against": "reader",
+   "items": 4526,
+   "clusters": 499,
+   "chrf": {
+    "point": 38.040863544591545,
+    "lower": 35.91100356948816,
+    "upper": 40.05579034014961
+   },
+   "against_point": 67.08779131173347,
+   "diff": {
+    "point": 29.046927767141923,
+    "lower": 27.865878088221223,
+    "upper": 30.447018290946716
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:royal",
+   "system": "reader",
+   "against": null,
+   "items": 739,
+   "clusters": 162,
+   "chrf": {
+    "point": 60.77084010110132,
+    "lower": 57.31027037167592,
+    "upper": 64.97047310266882
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:royal",
+   "system": "tm",
+   "against": "reader",
+   "items": 739,
+   "clusters": 162,
+   "chrf": {
+    "point": 37.96551071569472,
+    "lower": 34.55163583494235,
+    "upper": 42.92704272719096
+   },
+   "against_point": 60.77084010110132,
+   "diff": {
+    "point": 22.8053293854066,
+    "lower": 20.168046667519896,
+    "upper": 25.067038505418353
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:scholarly",
+   "system": "reader",
+   "against": null,
+   "items": 3433,
+   "clusters": 183,
+   "chrf": {
+    "point": 78.94052111490166,
+    "lower": 74.22034233504546,
+    "upper": 82.97215820095393
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:scholarly",
+   "system": "tm",
+   "against": "reader",
+   "items": 3433,
+   "clusters": 183,
+   "chrf": {
+    "point": 43.81018805980983,
+    "lower": 40.306290006155805,
+    "upper": 47.24514950440283
+   },
+   "against_point": 78.94052111490166,
+   "diff": {
+    "point": 35.130333055091825,
+    "lower": 32.69874735848262,
+    "upper": 37.22180313267586
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:literary_religious",
+   "system": "reader",
+   "against": null,
+   "items": 1953,
+   "clusters": 63,
+   "chrf": {
+    "point": 46.89557237036374,
+    "lower": 43.601784719729444,
+    "upper": 50.93778201987753
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:literary_religious",
+   "system": "tm",
+   "against": "reader",
+   "items": 1953,
+   "clusters": 63,
+   "chrf": {
+    "point": 25.27475835887963,
+    "lower": 21.544665842226205,
+    "upper": 30.006146194495294
+   },
+   "against_point": 46.89557237036374,
+   "diff": {
+    "point": 21.620814011484107,
+    "lower": 19.083195589152396,
+    "upper": 23.731203317280944
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:other",
+   "system": "reader",
+   "against": null,
+   "items": 669,
+   "clusters": 69,
+   "chrf": {
+    "point": 51.224522036749065,
+    "lower": 46.65073298584062,
+    "upper": 63.62716427032478
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:other",
+   "system": "tm",
+   "against": "reader",
+   "items": 669,
+   "clusters": 69,
+   "chrf": {
+    "point": 22.89178236620579,
+    "lower": 19.478816892590107,
+    "upper": 32.34446699196762
+   },
+   "against_point": 51.224522036749065,
+   "diff": {
+    "point": 28.332739670543276,
+    "lower": 26.787220499179334,
+    "upper": 33.63879876477144
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:unknown",
+   "system": "reader",
+   "against": null,
+   "items": 1162,
+   "clusters": 164,
+   "chrf": {
+    "point": 46.22187928513986,
+    "lower": 42.44641159723407,
+    "upper": 49.806289687170825
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "primary",
+   "subset": "genre:unknown",
+   "system": "tm",
+   "against": "reader",
+   "items": 1162,
+   "clusters": 164,
+   "chrf": {
+    "point": 25.242689319927553,
+    "lower": 22.11462102234479,
+    "upper": 28.227334399711726
+   },
+   "against_point": 46.22187928513986,
+   "diff": {
+    "point": 20.97918996521231,
+    "lower": 18.883452461312043,
+    "upper": 23.13878377162533
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "broad",
+   "subset": "overall",
+   "system": "reader",
+   "against": null,
+   "items": 15719,
+   "clusters": 1554,
+   "chrf": {
+    "point": 64.3837892712495,
+    "lower": 62.134616385706586,
+    "upper": 66.55031258547098
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "broad",
+   "subset": "overall",
+   "system": "tm",
+   "against": "reader",
+   "items": 15719,
+   "clusters": 1554,
+   "chrf": {
+    "point": 39.03315422561265,
+    "lower": 36.509688109788,
+    "upper": 41.5487165782643
+   },
+   "against_point": 64.3837892712495,
+   "diff": {
+    "point": 25.35063504563685,
+    "lower": 24.179615310122845,
+    "upper": 26.50564314827899
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "broad",
+   "subset": "novel",
+   "system": "reader",
+   "against": null,
+   "items": 3729,
+   "clusters": 873,
+   "chrf": {
+    "point": 46.87012938396419,
+    "lower": 45.29677831822027,
+    "upper": 48.50169363205201
+   }
+  },
+  {
+   "split": "reserved_test",
+   "set": "broad",
+   "subset": "novel",
+   "system": "tm",
+   "against": "reader",
+   "items": 3729,
+   "clusters": 873,
+   "chrf": {
+    "point": 19.327036764289147,
+    "lower": 17.411788594643337,
+    "upper": 21.28296802356433
+   },
+   "against_point": 46.87012938396419,
+   "diff": {
+    "point": 27.543092619675043,
+    "lower": 26.323019896346086,
+    "upper": 28.85163180030152
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "overall",
+   "system": "reader",
+   "against": null,
+   "items": 13948,
+   "clusters": 1396,
+   "chrf": {
+    "point": 61.65829833254304,
+    "lower": 59.03690832435318,
+    "upper": 64.65149944982232
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "overall",
+   "system": "tm",
+   "against": "reader",
+   "items": 13948,
+   "clusters": 1396,
+   "chrf": {
+    "point": 34.06907082718398,
+    "lower": 32.35503694436464,
+    "upper": 36.009827042165156
+   },
+   "against_point": 61.65829833254304,
+   "diff": {
+    "point": 27.589227505359062,
+    "lower": 26.2518428740966,
+    "upper": 29.008928966341312
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "overall",
+   "system": "cnn",
+   "against": "reader",
+   "items": 13948,
+   "clusters": 1396,
+   "chrf": {
+    "point": 39.53034080160722,
+    "lower": 36.947509007555645,
+    "upper": 42.43788684533736
+   },
+   "against_point": 61.65829833254304,
+   "diff": {
+    "point": 22.127957530935824,
+    "lower": 21.274335059530102,
+    "upper": 23.044370993991915
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "overall",
+   "system": "byt5_here",
+   "against": "reader",
+   "items": 13948,
+   "clusters": 1396,
+   "chrf": {
+    "point": 58.75723464619853,
+    "lower": 56.100266841546876,
+    "upper": 61.63891465766205
+   },
+   "against_point": 61.65829833254304,
+   "diff": {
+    "point": 2.901063686344507,
+    "lower": 2.3760249629967443,
+    "upper": 3.502975950523032
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "overall",
+   "system": "claude_bare",
+   "against": "reader",
+   "items": 439,
+   "clusters": 72,
+   "chrf": {
+    "point": 46.00510058409133,
+    "lower": 40.71126144833149,
+    "upper": 50.69626540800817
+   },
+   "against_point": 49.836776626030186,
+   "diff": {
+    "point": 3.831676041938856,
+    "lower": -0.1588823693380033,
+    "upper": 7.4061811836832705
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "overall",
+   "system": "claude_context",
+   "against": "reader",
+   "items": 439,
+   "clusters": 72,
+   "chrf": {
+    "point": 51.13475788136296,
+    "lower": 45.25517107131759,
+    "upper": 56.68565461000703
+   },
+   "against_point": 49.836776626030186,
+   "diff": {
+    "point": -1.2979812553327719,
+    "lower": -4.579087982624048,
+    "upper": 1.5314391194642374
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "overall",
+   "system": "claude_wide",
+   "against": "reader",
+   "items": 439,
+   "clusters": 72,
+   "chrf": {
+    "point": 54.54873217420767,
+    "lower": 48.16485516239765,
+    "upper": 60.35889661751984
+   },
+   "against_point": 49.836776626030186,
+   "diff": {
+    "point": -4.711955548177485,
+    "lower": -7.593136530608158,
+    "upper": -1.7922152072233732
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "novel",
+   "system": "reader",
+   "against": null,
+   "items": 2961,
+   "clusters": 815,
+   "chrf": {
+    "point": 44.35215324404754,
+    "lower": 42.51345657771729,
+    "upper": 46.40328786028095
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "novel",
+   "system": "tm",
+   "against": "reader",
+   "items": 2961,
+   "clusters": 815,
+   "chrf": {
+    "point": 16.525852267388576,
+    "lower": 15.253189504151134,
+    "upper": 17.877560399635666
+   },
+   "against_point": 44.35215324404754,
+   "diff": {
+    "point": 27.826300976658967,
+    "lower": 26.07020976811138,
+    "upper": 29.835958676478207
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "novel",
+   "system": "cnn",
+   "against": "reader",
+   "items": 2961,
+   "clusters": 815,
+   "chrf": {
+    "point": 23.142777182083975,
+    "lower": 21.906571293577972,
+    "upper": 24.434418430287987
+   },
+   "against_point": 44.35215324404754,
+   "diff": {
+    "point": 21.209376061963567,
+    "lower": 20.093215809605667,
+    "upper": 22.51125877829244
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "novel",
+   "system": "byt5_here",
+   "against": "reader",
+   "items": 2961,
+   "clusters": 815,
+   "chrf": {
+    "point": 42.30187718949401,
+    "lower": 40.27794421767689,
+    "upper": 44.328072680154605
+   },
+   "against_point": 44.35215324404754,
+   "diff": {
+    "point": 2.0502760545535352,
+    "lower": 1.219999819337232,
+    "upper": 2.938401698304553
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "novel",
+   "system": "claude_bare",
+   "against": "reader",
+   "items": 183,
+   "clusters": 52,
+   "chrf": {
+    "point": 40.11691857124714,
+    "lower": 34.54591987174404,
+    "upper": 45.38279593265001
+   },
+   "against_point": 39.102649581900344,
+   "diff": {
+    "point": -1.014268989346796,
+    "lower": -5.206859999215232,
+    "upper": 3.166562417434606
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "novel",
+   "system": "claude_context",
+   "against": "reader",
+   "items": 183,
+   "clusters": 52,
+   "chrf": {
+    "point": 42.60535071742848,
+    "lower": 37.302037111068195,
+    "upper": 48.00459821835797
+   },
+   "against_point": 39.102649581900344,
+   "diff": {
+    "point": -3.5027011355281346,
+    "lower": -7.688549760745118,
+    "upper": 0.33553737834892056
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "novel",
+   "system": "claude_wide",
+   "against": "reader",
+   "items": 183,
+   "clusters": 52,
+   "chrf": {
+    "point": 46.009170652287004,
+    "lower": 40.63706443663818,
+    "upper": 51.579799689507986
+   },
+   "against_point": 39.102649581900344,
+   "diff": {
+    "point": -6.90652107038666,
+    "lower": -10.683874471308592,
+    "upper": -3.3162990484120924
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:<0.378",
+   "system": "reader",
+   "against": null,
+   "items": 3097,
+   "clusters": 838,
+   "chrf": {
+    "point": 44.46610614455487,
+    "lower": 42.59145187619378,
+    "upper": 46.40124070950149
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:<0.378",
+   "system": "tm",
+   "against": "reader",
+   "items": 3097,
+   "clusters": 838,
+   "chrf": {
+    "point": 16.73625320880438,
+    "lower": 15.448232564586876,
+    "upper": 17.98684546490454
+   },
+   "against_point": 44.46610614455487,
+   "diff": {
+    "point": 27.72985293575049,
+    "lower": 25.925117185980806,
+    "upper": 29.679348938842534
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:<0.378",
+   "system": "cnn",
+   "against": "reader",
+   "items": 3097,
+   "clusters": 838,
+   "chrf": {
+    "point": 23.158287031436394,
+    "lower": 21.907934814809707,
+    "upper": 24.546623283107113
+   },
+   "against_point": 44.46610614455487,
+   "diff": {
+    "point": 21.307819113118477,
+    "lower": 20.132580639329674,
+    "upper": 22.52219966295144
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:<0.378",
+   "system": "byt5_here",
+   "against": "reader",
+   "items": 3097,
+   "clusters": 838,
+   "chrf": {
+    "point": 42.31823213958473,
+    "lower": 40.31019128977903,
+    "upper": 44.25502268512565
+   },
+   "against_point": 44.46610614455487,
+   "diff": {
+    "point": 2.1478740049701415,
+    "lower": 1.3206494275585394,
+    "upper": 2.9898740396398957
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:0.378-0.540",
+   "system": "reader",
+   "against": null,
+   "items": 3840,
+   "clusters": 1003,
+   "chrf": {
+    "point": 61.24101296397579,
+    "lower": 58.629236242300095,
+    "upper": 63.77213114892258
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:0.378-0.540",
+   "system": "tm",
+   "against": "reader",
+   "items": 3840,
+   "clusters": 1003,
+   "chrf": {
+    "point": 30.200377560597985,
+    "lower": 28.697725089749554,
+    "upper": 31.645802453197007
+   },
+   "against_point": 61.24101296397579,
+   "diff": {
+    "point": 31.040635403377806,
+    "lower": 29.068369320680667,
+    "upper": 33.142401761635135
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:0.378-0.540",
+   "system": "cnn",
+   "against": "reader",
+   "items": 3840,
+   "clusters": 1003,
+   "chrf": {
+    "point": 36.08565374646056,
+    "lower": 33.845282383319244,
+    "upper": 38.51301223964615
+   },
+   "against_point": 61.24101296397579,
+   "diff": {
+    "point": 25.155359217515233,
+    "lower": 23.90083847849362,
+    "upper": 26.4514125762726
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:0.378-0.540",
+   "system": "byt5_here",
+   "against": "reader",
+   "items": 3840,
+   "clusters": 1003,
+   "chrf": {
+    "point": 57.7445096983063,
+    "lower": 55.17578719143729,
+    "upper": 60.44492617478177
+   },
+   "against_point": 61.24101296397579,
+   "diff": {
+    "point": 3.4965032656694888,
+    "lower": 2.58165146402868,
+    "upper": 4.527536892017357
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:0.540-0.744",
+   "system": "reader",
+   "against": null,
+   "items": 3813,
+   "clusters": 915,
+   "chrf": {
+    "point": 77.11363476948792,
+    "lower": 74.13814187706811,
+    "upper": 79.76609289343976
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:0.540-0.744",
+   "system": "tm",
+   "against": "reader",
+   "items": 3813,
+   "clusters": 915,
+   "chrf": {
+    "point": 46.690678356090054,
+    "lower": 45.20412819124439,
+    "upper": 48.03975645930567
+   },
+   "against_point": 77.11363476948792,
+   "diff": {
+    "point": 30.422956413397863,
+    "lower": 28.105062772940073,
+    "upper": 32.447221833643624
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:0.540-0.744",
+   "system": "cnn",
+   "against": "reader",
+   "items": 3813,
+   "clusters": 915,
+   "chrf": {
+    "point": 54.10334248396924,
+    "lower": 50.260467446181885,
+    "upper": 58.068874999659485
+   },
+   "against_point": 77.11363476948792,
+   "diff": {
+    "point": 23.010292285518673,
+    "lower": 21.199790724457845,
+    "upper": 24.86712008676159
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:0.540-0.744",
+   "system": "byt5_here",
+   "against": "reader",
+   "items": 3813,
+   "clusters": 915,
+   "chrf": {
+    "point": 73.4066261337049,
+    "lower": 69.95301620414457,
+    "upper": 76.66768714975626
+   },
+   "against_point": 77.11363476948792,
+   "diff": {
+    "point": 3.707008635783012,
+    "lower": 2.578176856957376,
+    "upper": 4.896065939742942
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:>=0.744",
+   "system": "reader",
+   "against": null,
+   "items": 2980,
+   "clusters": 847,
+   "chrf": {
+    "point": 81.12627613420995,
+    "lower": 78.34572389037584,
+    "upper": 83.29136685991914
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:>=0.744",
+   "system": "tm",
+   "against": "reader",
+   "items": 2980,
+   "clusters": 847,
+   "chrf": {
+    "point": 63.96449954033003,
+    "lower": 61.64131771095417,
+    "upper": 65.92340828135288
+   },
+   "against_point": 81.12627613420995,
+   "diff": {
+    "point": 17.161776593879914,
+    "lower": 15.986286362932969,
+    "upper": 18.393763818105832
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:>=0.744",
+   "system": "cnn",
+   "against": "reader",
+   "items": 2980,
+   "clusters": 847,
+   "chrf": {
+    "point": 62.75180212193094,
+    "lower": 59.889110336667756,
+    "upper": 65.71316371966745
+   },
+   "against_point": 81.12627613420995,
+   "diff": {
+    "point": 18.374474012279002,
+    "lower": 16.69028971733915,
+    "upper": 20.04848997775403
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:>=0.744",
+   "system": "byt5_here",
+   "against": "reader",
+   "items": 2980,
+   "clusters": 847,
+   "chrf": {
+    "point": 79.12874007007652,
+    "lower": 76.31812180503005,
+    "upper": 81.41684366295185
+   },
+   "against_point": 81.12627613420995,
+   "diff": {
+    "point": 1.9975360641334277,
+    "lower": 1.3732254110099646,
+    "upper": 2.5590552807130718
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:no_neighbour",
+   "system": "reader",
+   "against": null,
+   "items": 218,
+   "clusters": 136,
+   "chrf": {
+    "point": 65.03514267121989,
+    "lower": 52.92727504349419,
+    "upper": 77.98620426599342
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:no_neighbour",
+   "system": "tm",
+   "against": "reader",
+   "items": 218,
+   "clusters": 136,
+   "chrf": {
+    "point": 0.0,
+    "lower": 0.0,
+    "upper": 0.0
+   },
+   "against_point": 65.03514267121989,
+   "diff": {
+    "point": 65.03514267121989,
+    "lower": 52.92727504349419,
+    "upper": 77.98620426599342
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:no_neighbour",
+   "system": "cnn",
+   "against": "reader",
+   "items": 218,
+   "clusters": 136,
+   "chrf": {
+    "point": 57.073315431395486,
+    "lower": 46.3987273370237,
+    "upper": 68.29308156214984
+   },
+   "against_point": 65.03514267121989,
+   "diff": {
+    "point": 7.961827239824402,
+    "lower": 5.032454696859019,
+    "upper": 11.383733281021215
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "similarity:no_neighbour",
+   "system": "byt5_here",
+   "against": "reader",
+   "items": 218,
+   "clusters": 136,
+   "chrf": {
+    "point": 44.11560395610037,
+    "lower": 35.56868591047062,
+    "upper": 54.047837943101484
+   },
+   "against_point": 65.03514267121989,
+   "diff": {
+    "point": 20.919538715119515,
+    "lower": 14.293534151585137,
+    "upper": 27.594996914139312
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "primary",
+   "subset": "cnn_clean",
+   "system": "cnn",
+   "against": "reader",
+   "items": 10459,
+   "clusters": 1169,
+   "chrf": {
+    "point": 38.803673719176466,
+    "lower": 35.46386728268317,
+    "upper": 42.44430711070461
+   },
+   "against_point": 62.61537595569302,
+   "diff": {
+    "point": 23.811702236516552,
+    "lower": 22.68759211795854,
+    "upper": 24.99707955164328
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "overall",
+   "system": "reader",
+   "against": null,
+   "items": 14278,
+   "clusters": 1414,
+   "chrf": {
+    "point": 61.56199871728491,
+    "lower": 59.18084463223766,
+    "upper": 63.977663469182666
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "overall",
+   "system": "tm",
+   "against": "reader",
+   "items": 14278,
+   "clusters": 1414,
+   "chrf": {
+    "point": 34.77488446531044,
+    "lower": 33.149543259057324,
+    "upper": 36.3755991701786
+   },
+   "against_point": 61.56199871728491,
+   "diff": {
+    "point": 26.787114251974465,
+    "lower": 25.348308863896303,
+    "upper": 28.142132569100795
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "overall",
+   "system": "cnn",
+   "against": "reader",
+   "items": 14278,
+   "clusters": 1414,
+   "chrf": {
+    "point": 38.543832273491,
+    "lower": 36.304909990232666,
+    "upper": 40.90709919265583
+   },
+   "against_point": 61.56199871728491,
+   "diff": {
+    "point": 23.01816644379391,
+    "lower": 22.055819333860228,
+    "upper": 23.9814224263978
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "overall",
+   "system": "byt5_here",
+   "against": "reader",
+   "items": 14278,
+   "clusters": 1414,
+   "chrf": {
+    "point": 58.006912801105926,
+    "lower": 55.53166208065047,
+    "upper": 60.569947581568854
+   },
+   "against_point": 61.56199871728491,
+   "diff": {
+    "point": 3.5550859161789816,
+    "lower": 2.9203390050998355,
+    "upper": 4.31904837450798
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "overall",
+   "system": "claude_bare",
+   "against": "reader",
+   "items": 459,
+   "clusters": 74,
+   "chrf": {
+    "point": 47.04434931603193,
+    "lower": 41.90368089548894,
+    "upper": 51.324030767921414
+   },
+   "against_point": 50.178766445361454,
+   "diff": {
+    "point": 3.1344171293295204,
+    "lower": -1.1916152421783641,
+    "upper": 7.145581753537403
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "overall",
+   "system": "claude_context",
+   "against": "reader",
+   "items": 459,
+   "clusters": 74,
+   "chrf": {
+    "point": 52.77288098538242,
+    "lower": 46.8082944386545,
+    "upper": 57.586246275865406
+   },
+   "against_point": 50.178766445361454,
+   "diff": {
+    "point": -2.5941145400209678,
+    "lower": -6.050515675381416,
+    "upper": 0.6391990905414693
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "overall",
+   "system": "claude_wide",
+   "against": "reader",
+   "items": 459,
+   "clusters": 74,
+   "chrf": {
+    "point": 55.69669362459654,
+    "lower": 49.78334369832415,
+    "upper": 60.683869162519436
+   },
+   "against_point": 50.178766445361454,
+   "diff": {
+    "point": -5.5179271792350875,
+    "lower": -8.558904807829476,
+    "upper": -2.5259144475855773
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "novel",
+   "system": "reader",
+   "against": null,
+   "items": 3058,
+   "clusters": 840,
+   "chrf": {
+    "point": 44.510229340972565,
+    "lower": 42.65590918120475,
+    "upper": 46.360518251322254
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "novel",
+   "system": "tm",
+   "against": "reader",
+   "items": 3058,
+   "clusters": 840,
+   "chrf": {
+    "point": 16.794625252849823,
+    "lower": 15.569442258387994,
+    "upper": 18.050113704220653
+   },
+   "against_point": 44.510229340972565,
+   "diff": {
+    "point": 27.715604088122742,
+    "lower": 26.04534389656787,
+    "upper": 29.495919183138454
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "novel",
+   "system": "cnn",
+   "against": "reader",
+   "items": 3058,
+   "clusters": 840,
+   "chrf": {
+    "point": 23.23165309508317,
+    "lower": 21.954717149286964,
+    "upper": 24.54011909341705
+   },
+   "against_point": 44.510229340972565,
+   "diff": {
+    "point": 21.278576245889393,
+    "lower": 20.154515177416815,
+    "upper": 22.495343294826597
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "novel",
+   "system": "byt5_here",
+   "against": "reader",
+   "items": 3058,
+   "clusters": 840,
+   "chrf": {
+    "point": 42.166926030073874,
+    "lower": 40.23116364320834,
+    "upper": 44.07757858748592
+   },
+   "against_point": 44.510229340972565,
+   "diff": {
+    "point": 2.3433033108986905,
+    "lower": 1.5221671437536068,
+    "upper": 3.2212651477957133
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "novel",
+   "system": "claude_bare",
+   "against": "reader",
+   "items": 196,
+   "clusters": 55,
+   "chrf": {
+    "point": 42.581346016017065,
+    "lower": 37.29731734127076,
+    "upper": 47.231524400365146
+   },
+   "against_point": 39.97734347873056,
+   "diff": {
+    "point": -2.6040025372865045,
+    "lower": -7.814808120857499,
+    "upper": 2.327606333821979
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "novel",
+   "system": "claude_context",
+   "against": "reader",
+   "items": 196,
+   "clusters": 55,
+   "chrf": {
+    "point": 46.03355298675488,
+    "lower": 40.46285485452972,
+    "upper": 50.97633123650692
+   },
+   "against_point": 39.97734347873056,
+   "diff": {
+    "point": -6.056209508024317,
+    "lower": -11.058880113261461,
+    "upper": -1.3417483669067654
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "novel",
+   "system": "claude_wide",
+   "against": "reader",
+   "items": 196,
+   "clusters": 55,
+   "chrf": {
+    "point": 48.453950675593205,
+    "lower": 43.00880556545165,
+    "upper": 53.02851728675745
+   },
+   "against_point": 39.97734347873056,
+   "diff": {
+    "point": -8.476607196862645,
+    "lower": -13.098670755099894,
+    "upper": -4.24007386053544
+   }
+  },
+  {
+   "split": "dev_eval",
+   "set": "broad",
+   "subset": "cnn_clean",
+   "system": "cnn",
+   "against": "reader",
+   "items": 10630,
+   "clusters": 1187,
+   "chrf": {
+    "point": 37.76998283431332,
+    "lower": 34.8365155060449,
+    "upper": 40.85778361863496
+   },
+   "against_point": 62.486999879254036,
+   "diff": {
+    "point": 24.717017044940718,
+    "lower": 23.482667083528394,
+    "upper": 26.044203947221895
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "overall",
+   "system": "reader",
+   "against": null,
+   "items": 205,
+   "clusters": 119,
+   "chrf": {
+    "point": 65.21179288769413,
+    "lower": 60.498034562804975,
+    "upper": 70.72380471299844
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "overall",
+   "system": "expert",
+   "against": "reader",
+   "items": 205,
+   "clusters": 119,
+   "chrf": {
+    "point": 51.727754797615354,
+    "lower": 48.92121522393627,
+    "upper": 55.445499205885795
+   },
+   "against_point": 65.21179288769413,
+   "diff": {
+    "point": 13.484038090078776,
+    "lower": 10.393895169481006,
+    "upper": 16.896515657856693
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "overall",
+   "system": "expert",
+   "against": "tm",
+   "items": 205,
+   "clusters": 119,
+   "chrf": {
+    "point": 51.727754797615354,
+    "lower": 48.92121522393627,
+    "upper": 55.445499205885795
+   },
+   "against_point": 42.19274969420333,
+   "diff": {
+    "point": -9.535005103412026,
+    "lower": -12.65115728162372,
+    "upper": -6.135816108679414
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "novel",
+   "system": "reader",
+   "against": null,
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.549275335980276,
+    "lower": 28.570742335193728,
+    "upper": 62.630037039370336
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "novel",
+   "system": "expert",
+   "against": "reader",
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.21556992211058,
+    "lower": 27.05703643722411,
+    "upper": 56.390009866558124
+   },
+   "against_point": 46.549275335980276,
+   "diff": {
+    "point": 0.3337054138696942,
+    "lower": -4.497079715187489,
+    "upper": 9.265355645894758
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "novel",
+   "system": "expert",
+   "against": "tm",
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.21556992211058,
+    "lower": 27.05703643722411,
+    "upper": 56.390009866558124
+   },
+   "against_point": 14.793933399469777,
+   "diff": {
+    "point": -31.421636522640803,
+    "lower": -41.44036735368712,
+    "upper": -10.716756139617633
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:<0.378",
+   "system": "reader",
+   "against": null,
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.549275335980276,
+    "lower": 28.570742335193728,
+    "upper": 62.630037039370336
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:<0.378",
+   "system": "expert",
+   "against": "reader",
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.21556992211058,
+    "lower": 27.05703643722411,
+    "upper": 56.390009866558124
+   },
+   "against_point": 46.549275335980276,
+   "diff": {
+    "point": 0.3337054138696942,
+    "lower": -4.497079715187489,
+    "upper": 9.265355645894758
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:<0.378",
+   "system": "expert",
+   "against": "tm",
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.21556992211058,
+    "lower": 27.05703643722411,
+    "upper": 56.390009866558124
+   },
+   "against_point": 14.793933399469777,
+   "diff": {
+    "point": -31.421636522640803,
+    "lower": -41.44036735368712,
+    "upper": -10.716756139617633
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:0.378-0.540",
+   "system": "reader",
+   "against": null,
+   "items": 18,
+   "clusters": 9,
+   "chrf": {
+    "point": 53.36547089550713,
+    "lower": 46.458096398614686,
+    "upper": 63.17282108586194
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:0.378-0.540",
+   "system": "expert",
+   "against": "reader",
+   "items": 18,
+   "clusters": 9,
+   "chrf": {
+    "point": 46.280050315956714,
+    "lower": 41.3701105270473,
+    "upper": 53.06404046550289
+   },
+   "against_point": 53.36547089550713,
+   "diff": {
+    "point": 7.085420579550416,
+    "lower": -0.16759553809370725,
+    "upper": 15.663461868170774
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:0.378-0.540",
+   "system": "expert",
+   "against": "tm",
+   "items": 18,
+   "clusters": 9,
+   "chrf": {
+    "point": 46.280050315956714,
+    "lower": 41.3701105270473,
+    "upper": 53.06404046550289
+   },
+   "against_point": 24.868361239510214,
+   "diff": {
+    "point": -21.4116890764465,
+    "lower": -33.438382270894515,
+    "upper": -12.24289393834362
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:0.540-0.744",
+   "system": "reader",
+   "against": null,
+   "items": 29,
+   "clusters": 9,
+   "chrf": {
+    "point": 62.200801553698994,
+    "lower": 50.44331508425757,
+    "upper": 77.3750403378982
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:0.540-0.744",
+   "system": "expert",
+   "against": "reader",
+   "items": 29,
+   "clusters": 9,
+   "chrf": {
+    "point": 48.08710805898668,
+    "lower": 44.184534837644534,
+    "upper": 55.57170075230686
+   },
+   "against_point": 62.200801553698994,
+   "diff": {
+    "point": 14.113693494712315,
+    "lower": 3.926834498877316,
+    "upper": 23.980472977702426
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:0.540-0.744",
+   "system": "expert",
+   "against": "tm",
+   "items": 29,
+   "clusters": 9,
+   "chrf": {
+    "point": 48.08710805898668,
+    "lower": 44.184534837644534,
+    "upper": 55.57170075230686
+   },
+   "against_point": 39.185639335686716,
+   "diff": {
+    "point": -8.901468723299963,
+    "lower": -17.213114279445385,
+    "upper": -0.6993759364953402
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:>=0.744",
+   "system": "reader",
+   "against": null,
+   "items": 151,
+   "clusters": 109,
+   "chrf": {
+    "point": 72.05033124531906,
+    "lower": 65.99525787521563,
+    "upper": 78.34358399148161
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:>=0.744",
+   "system": "expert",
+   "against": "reader",
+   "items": 151,
+   "clusters": 109,
+   "chrf": {
+    "point": 55.48524592373861,
+    "lower": 50.997826697407646,
+    "upper": 60.31721277116394
+   },
+   "against_point": 72.05033124531906,
+   "diff": {
+    "point": 16.565085321580447,
+    "lower": 12.34475215503562,
+    "upper": 20.743850648741063
+   }
+  },
+  {
+   "split": "bar",
+   "set": "primary",
+   "subset": "similarity:>=0.744",
+   "system": "expert",
+   "against": "tm",
+   "items": 151,
+   "clusters": 109,
+   "chrf": {
+    "point": 55.48524592373861,
+    "lower": 50.997826697407646,
+    "upper": 60.31721277116394
+   },
+   "against_point": 50.913752324804086,
+   "diff": {
+    "point": -4.571493598934524,
+    "lower": -8.280961711988224,
+    "upper": -0.955128674808549
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "overall",
+   "system": "reader",
+   "against": null,
+   "items": 209,
+   "clusters": 119,
+   "chrf": {
+    "point": 65.22035851291902,
+    "lower": 61.001903018689845,
+    "upper": 70.94905420920811
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "overall",
+   "system": "expert",
+   "against": "reader",
+   "items": 209,
+   "clusters": 119,
+   "chrf": {
+    "point": 51.36620090743153,
+    "lower": 48.637634759581125,
+    "upper": 55.062716252267535
+   },
+   "against_point": 65.22035851291902,
+   "diff": {
+    "point": 13.854157605487487,
+    "lower": 10.767757324594724,
+    "upper": 17.095383437445815
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "overall",
+   "system": "expert",
+   "against": "tm",
+   "items": 209,
+   "clusters": 119,
+   "chrf": {
+    "point": 51.36620090743153,
+    "lower": 48.637634759581125,
+    "upper": 55.062716252267535
+   },
+   "against_point": 42.64951849635718,
+   "diff": {
+    "point": -8.716682411074352,
+    "lower": -11.760914093197616,
+    "upper": -5.5560678073969045
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "novel",
+   "system": "reader",
+   "against": null,
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.549275335980276,
+    "lower": 28.570742335193728,
+    "upper": 62.630037039370336
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "novel",
+   "system": "expert",
+   "against": "reader",
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.21556992211058,
+    "lower": 27.05703643722411,
+    "upper": 56.390009866558124
+   },
+   "against_point": 46.549275335980276,
+   "diff": {
+    "point": 0.3337054138696942,
+    "lower": -4.497079715187489,
+    "upper": 9.265355645894758
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "novel",
+   "system": "expert",
+   "against": "tm",
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.21556992211058,
+    "lower": 27.05703643722411,
+    "upper": 56.390009866558124
+   },
+   "against_point": 14.793933399469777,
+   "diff": {
+    "point": -31.421636522640803,
+    "lower": -41.44036735368712,
+    "upper": -10.716756139617633
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:<0.378",
+   "system": "reader",
+   "against": null,
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.549275335980276,
+    "lower": 28.570742335193728,
+    "upper": 62.630037039370336
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:<0.378",
+   "system": "expert",
+   "against": "reader",
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.21556992211058,
+    "lower": 27.05703643722411,
+    "upper": 56.390009866558124
+   },
+   "against_point": 46.549275335980276,
+   "diff": {
+    "point": 0.3337054138696942,
+    "lower": -4.497079715187489,
+    "upper": 9.265355645894758
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:<0.378",
+   "system": "expert",
+   "against": "tm",
+   "items": 7,
+   "clusters": 5,
+   "chrf": {
+    "point": 46.21556992211058,
+    "lower": 27.05703643722411,
+    "upper": 56.390009866558124
+   },
+   "against_point": 14.793933399469777,
+   "diff": {
+    "point": -31.421636522640803,
+    "lower": -41.44036735368712,
+    "upper": -10.716756139617633
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:0.378-0.540",
+   "system": "reader",
+   "against": null,
+   "items": 18,
+   "clusters": 9,
+   "chrf": {
+    "point": 53.36547089550713,
+    "lower": 46.458096398614686,
+    "upper": 63.17282108586194
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:0.378-0.540",
+   "system": "expert",
+   "against": "reader",
+   "items": 18,
+   "clusters": 9,
+   "chrf": {
+    "point": 46.280050315956714,
+    "lower": 41.3701105270473,
+    "upper": 53.06404046550289
+   },
+   "against_point": 53.36547089550713,
+   "diff": {
+    "point": 7.085420579550416,
+    "lower": -0.16759553809370725,
+    "upper": 15.663461868170774
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:0.378-0.540",
+   "system": "expert",
+   "against": "tm",
+   "items": 18,
+   "clusters": 9,
+   "chrf": {
+    "point": 46.280050315956714,
+    "lower": 41.3701105270473,
+    "upper": 53.06404046550289
+   },
+   "against_point": 24.868361239510214,
+   "diff": {
+    "point": -21.4116890764465,
+    "lower": -33.438382270894515,
+    "upper": -12.24289393834362
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:0.540-0.744",
+   "system": "reader",
+   "against": null,
+   "items": 29,
+   "clusters": 8,
+   "chrf": {
+    "point": 62.056047160004624,
+    "lower": 49.57179433324974,
+    "upper": 76.13881741460499
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:0.540-0.744",
+   "system": "expert",
+   "against": "reader",
+   "items": 29,
+   "clusters": 8,
+   "chrf": {
+    "point": 46.87639759394695,
+    "lower": 42.88537965176767,
+    "upper": 55.088367789864115
+   },
+   "against_point": 62.056047160004624,
+   "diff": {
+    "point": 15.179649566057677,
+    "lower": 3.91936145298735,
+    "upper": 24.61510313434186
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:0.540-0.744",
+   "system": "expert",
+   "against": "tm",
+   "items": 29,
+   "clusters": 8,
+   "chrf": {
+    "point": 46.87639759394695,
+    "lower": 42.88537965176767,
+    "upper": 55.088367789864115
+   },
+   "against_point": 38.80057580912268,
+   "diff": {
+    "point": -8.07582178482427,
+    "lower": -17.96818392765729,
+    "upper": -0.810995986756171
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:>=0.744",
+   "system": "reader",
+   "against": null,
+   "items": 155,
+   "clusters": 111,
+   "chrf": {
+    "point": 71.7556399239482,
+    "lower": 65.86188077088609,
+    "upper": 77.84591922508429
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:>=0.744",
+   "system": "expert",
+   "against": "reader",
+   "items": 155,
+   "clusters": 111,
+   "chrf": {
+    "point": 55.16455353607659,
+    "lower": 50.31292018988479,
+    "upper": 59.93292271980124
+   },
+   "against_point": 71.7556399239482,
+   "diff": {
+    "point": 16.591086387871606,
+    "lower": 12.929799384991389,
+    "upper": 20.78398613943336
+   }
+  },
+  {
+   "split": "bar",
+   "set": "broad",
+   "subset": "similarity:>=0.744",
+   "system": "expert",
+   "against": "tm",
+   "items": 155,
+   "clusters": 111,
+   "chrf": {
+    "point": 55.16455353607659,
+    "lower": 50.31292018988479,
+    "upper": 59.93292271980124
+   },
+   "against_point": 51.414396350418635,
+   "diff": {
+    "point": -3.7501571856579545,
+    "lower": -7.779532379878513,
+    "upper": -0.21138048544120688
+   }
+  },
+  {
+   "split": "older_expert",
+   "set": "primary",
+   "subset": "overall",
+   "system": "stats",
+   "against": null,
+   "items": 359,
+   "clusters": 359,
+   "chrf": {
+    "point": 37.43759238324237,
+    "lower": 36.4154017994623,
+    "upper": 38.411993786546944
+   }
+  },
+  {
+   "split": "older_expert",
+   "set": "primary",
+   "subset": "novel",
+   "system": "stats",
+   "against": null,
+   "items": 12,
+   "clusters": 12,
+   "chrf": {
+    "point": 36.082470573869045,
+    "lower": 32.17694829786102,
+    "upper": 39.768119626027016
+   }
+  }
+ ]
+}

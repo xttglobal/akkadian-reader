@@ -1,0 +1,84 @@
+[
+ {
+  "id": "translation-unit:cee951c75199176ee8c3358098e8351b",
+  "text": "blms:P412181",
+  "period": "Hellenistic",
+  "genre": "Ritual",
+  "band": 1,
+  "novel": true,
+  "lines": [
+   "o 44 [... be]-lu₄ li-saḫ-ra-aš₂-šum-ma *(P₂) li-tur-ra-aš₂-šum-ma lip-pa-lis-su"
+  ],
+  "edition": "... may the lord come back to him/it (var. turn back) and look at him/it",
+  "reader": "(Sum) May the lord return to him and look upon him (Akk) May the lord return to him and look upon him"
+ },
+ {
+  "id": "translation-unit:a78020363c86d42cc169df52983ad1bd",
+  "text": "saao/saa07:P335911",
+  "period": "Neo-Assyrian",
+  "genre": "Administrative Record",
+  "band": 2,
+  "novel": false,
+  "lines": [
+   "o 3 01 UDU.NÍTA ša mEN—PAB-ir",
+   "o 4 LÚ.NAM URU.kàl-ḫa"
+  ],
+  "edition": "1 male sheep — of Bel-naṣir, the governor of Calah.",
+  "reader": "1 sheep of Bel-naṣir, governor of Calah;"
+ },
+ {
+  "id": "translation-unit:8e58062751422c98afdbed8e87529b8f",
+  "text": "hbtin:P296759",
+  "period": "Hellenistic",
+  "genre": "Legal",
+  "band": 3,
+  "novel": false,
+  "lines": [
+   "r 10 [lu₂mu]-⸢kin₇ m⸣d60-⸢DINiṭ⸣ [A ša₂] ⸢m?d?⸣[60-MUnu A] ⸢ša₂?⸣ [md60]-⸢DIN?iṭ?⸣ [u mNIG₂.SUM.MU-d60 A ša₂]"
+  ],
+  "edition": "Witnesses: Anu-uballiṭ, [son of Anu-ittannu, son] of [Anu]-uballiṭ, [and Nidintu-Anu, son of Ana]-rabutika-Anu, (all) descendants [of Ah'utu].",
+  "reader": "Witnesses: Anu-uballiṭ, [son of Anu-ittannu, son of Anu]-uballiṭ, [and Nidintu-Anu, son of]"
+ },
+ {
+  "id": "translation-unit:66edbab6dc55fd19a0bfdc300562bd3a",
+  "text": "adsd/adart6:X600061",
+  "period": null,
+  "genre": "Goal-year text",
+  "band": 4,
+  "novel": false,
+  "lines": [
+   "o 5' [...] ⸢USAN⸣ dele-bat SIG MAŠ.MAŠ-ar₂ 3 [KUŠ₃ ...]"
+  ],
+  "edition": "[...] first part of the night, Venus was 3 [cubits] below β Geminorum. [...]",
+  "reader": "[... first] part of the night, Venus was 3 [cubits] below β Geminorum [...]"
+ },
+ {
+  "id": "translation-unit:5797fd9e84a7df2b0e67309df9e76d30",
+  "text": "atae/ctn2:P428860",
+  "period": "Neo-Assyrian",
+  "genre": "Legal Transaction",
+  "band": 1,
+  "novel": true,
+  "lines": [
+   "r 6 IGI mḫa-ma-qa-ti LÚ*.NINDA",
+   "r 7 EN kas-pi na-še-e"
+  ],
+  "edition": "witness Hamaqāti, the baker, owner of the money being borrowed.",
+  "reader": "Witness Ḫamaqāti, the baker, bearer of the silver."
+ },
+ {
+  "id": "translation-unit:0998075ca1cc30b6903e9671d5175e3b",
+  "text": "saao/saa10:P334832",
+  "period": "Neo-Assyrian",
+  "genre": "Scholarly Letter",
+  "band": 1,
+  "novel": true,
+  "lines": [
+   "r 1 [ina] ⸢qa⸣-ni DUMU—ŠEŠ-šú ša mNUMUN—GIN i-nu-ḫu-u-ni",
+   "r 2 [ina] ⸢UGU⸣ LÚ.SIPA šu-ú MÍ.a-ḫa-ti-ka",
+   "r 3 [x] ⸢li⸣ ia i-⸢sa⸣-ka-nu : it-tu-aḫ-ma"
+  ],
+  "edition": "[O]nce the nephew of Zeru-ken had calmed down, they put (the amulets) upon that shepherd — your sister [...]. He calmed down.",
+  "reader": "[Concerning] the son of the brother of Zeru-ukin, who was quiet [in] the environs, he is a shepherd. Ahatyka [......] placed."
+ }
+]

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "akkadian-reader"
+version = "1.0.0"
+description = "Akkadian transliteration to English: Qwen3-4B-Base with a LoRA adapter, retrieval and a dictionary"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Julius Chandler" }]
+dependencies = ["numpy>=2.0", "sacrebleu==2.6.0"]
+
+[project.optional-dependencies]
+# Inference and the prompt check. Versions the evaluation ran with: transformers 5.20-5.22,
+# tokenizers 0.23.3, scipy 1.18.1, numpy 2.5.4; vLLM 0.33.0 for the evaluated decoding.
+infer = ["scipy>=1.11", "transformers>=5.0", "tokenizers>=0.23", "peft>=0.17", "torch>=2.4", "accelerate>=1.0"]
+vllm = ["vllm==0.33.0"]
+
+# Install editable (pip install -e .): the package reads data/ from the repository checkout.
+# eval/ is run from the repository root (python -m eval.verify) and is not installed.
+[tool.setuptools]
+packages = ["akkadian_reader"]
+
+[tool.setuptools.package-data]
+akkadian_reader = ["bands.json"]

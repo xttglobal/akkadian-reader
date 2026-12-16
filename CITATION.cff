@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this model, benchmark or code, please cite it as below, and cite ORACC and the projects whose editions you rely on (ATTRIBUTION.md)."
+title: "Akkadian Reader: Akkadian transliteration to English, and a cluster-disjoint benchmark"
+type: software
+authors:
+  - family-names: Chandler
+    given-names: Julius
+    affiliation: XTT
+    orcid: "https://orcid.org/0009-0002-4023-0380"
+version: 1.0.0
+license:
+  - Apache-2.0
+  - CC-BY-SA-4.0
+repository-code: "https://github.com/xttglobal/akkadian-reader"
+keywords:
+  - Akkadian
+  - cuneiform
+  - machine translation
+  - ORACC
+  - benchmark

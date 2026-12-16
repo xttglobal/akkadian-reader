@@ -1,0 +1,6 @@
+__pycache__/
+*.egg-info/
+.venv/
+weights/*.safetensors
+weights/adapter_config.json
+paper/build/

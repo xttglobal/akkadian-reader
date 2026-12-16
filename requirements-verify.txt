@@ -1,0 +1,3 @@
+# Re-scoring only (python -m eval.verify): the versions the results were produced with.
+numpy==2.5.4
+sacrebleu==2.6.0

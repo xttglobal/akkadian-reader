@@ -1,0 +1,148 @@
+\documentclass[11pt]{amsart}
+\usepackage{fontspec}
+\setmainfont{CharisSIL}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{array,booktabs,tabularx}
+\usepackage[font=small,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A cluster-disjoint benchmark for Akkadian--English translation, and an open 4B reader},pdfauthor={Julius Chandler}}
+\newcommand{\chrf}{chrF\kern-0.02em+\kern-0.24em+}
+\newcommand{\sign}[1]{#1\kern-0.08em}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\begin{document}
+\title{A cluster-disjoint benchmark for Akkadian--English translation, and an open 4B reader}
+\author{Julius Chandler}
+\address{XTT, Dubai, United Arab Emirates}
+\email{contact@xtt.com}
+\urladdr{https://orcid.org/0009-0002-4023-0380}
+\renewcommand{\urladdrname}{{\itshape ORCID}}
+\thanks{The results, model and code in this paper were produced by AI systems in research directed by the author at XTT}
+\date{16 December 2026}
+\keywords{Akkadian, cuneiform, machine translation, benchmark, data contamination, ORACC}
+
+\begin{abstract}
+Published Akkadian→English results come from random sentence, line or document splits, so test passages have near-copies in training. We release a benchmark built from ORACC whose held-out sets are disjoint from training by evidence cluster (witnesses, duplicates, joins and copies of one text), a scorer that resamples clusters, and three reference points on it. First, what a random split adds: on one pool of {{split_pool_n}} passages a translation memory scores {{split_frozen}} chrF++ under the cluster-disjoint split and {{split_units}} under random passage splits. Second, human agreement: an independent modern expert translation scores {{bar_expert}} against the edition of the same text, and a 1930s expert translation {{older_expert}}. Third, an open reader, Qwen3-4B-Base with a LoRA adapter that is shown retrieved parallels and a dictionary, trained on the editions' translations and on 15,020 Claude translations of untranslated passages. It scores {{rt_reader}} on {{rt_n}} reserved test passages and {{rt_reader_novel_p}} on those with no close parallel in training. With every output the reader reports how similar its nearest training passage is, which predicts its quality: {{band1_rt}} chrF++ in the lowest band, {{band4_rt}} in the highest. Code, weights, the benchmark with every system's output, and the scorer are open.
+\end{abstract}
+
+\maketitle
+
+\section{The benchmark}
+
+\subsection*{Corpus and passages}
+The English translations in ORACC aligned to their transliterations. A passage is one or more contiguous lines that the edition translates as one segment. The training split holds 123,750 passages; development, reserved test and expert-bar passages come from documents held out from it. Two ORACC projects whose pages carry a copyright notice but no open licence (akklove, csik) are not redistributed: their passages are in no released file and no scored set, so the release ships {{pool_n}} training passages. The reader was trained and evaluated with them; their n-gram document frequencies ship in place of their text (\S\ref{sec:systems}).
+
+\subsection*{Clusters and splits}
+An evidence cluster joins documents that are witnesses, duplicates, joins or copies of one another, plus documents sharing normalised source text (on at least three passages and half of the smaller document). Splits were cut by cluster and frozen before any training. The development set carries all model comparisons; model selection used a separate tuning split cut from training as whole clusters; the reserved test, withheld when the corpus was built, was used for no decision.
+
+\subsection*{Scored sets}
+\emph{Primary} removes held-out documents with a near-copy in one training document, and passages flagged as near-copies, catalogue exemplars or witnesses of training texts (on the reserved test, the automatic screen only). \emph{Broad}, reported as a sensitivity check, is a different screen rather than a looser one: on development it removes every passage a broader, less precise witness screen flags (precision about 0.55) instead of the near-copy guard; on the reserved test it removes near-linked documents only. A passage is \emph{novel} when its most similar training passage scores below 0.378 (the lowest training quartile) or there is none, its reference has no exact or near duplicate among training translations, and under half of its reference's word 8-grams occur in any one training document. The four similarity \emph{bands} are cut at the training quartiles 0.378, 0.540 and 0.744 of the reader's retrieval score. Table~\ref{tab:counts} gives the sizes.
+
+\subsection*{Scorer}
+Corpus chrF++ against one reference (sacrebleu 2.6.0, \nolinkurl{nc:6|nw:2|space:no|eff:yes}). Intervals are 95\% percentile bootstraps over evidence clusters (1,000 resamples, seed 0); a difference uses the same draws for both systems. A missing output scores as empty. \texttt{python -m eval.submit} scores any system's predictions this way, with the novel stratum and bands.
+
+\begin{table}[ht]
+\caption{Passages per scored set (expert pairs: passages with an independent second translation).}\label{tab:counts}
+%%TABLE:counts%%
+\end{table}
+
+\section{What a random split adds}
+
+One pool, the training passages plus the primary development set ({{split_pool_n}} passages), is split four ways with a test set the size of the primary development set ({{split_test_n}}): the frozen split, and random passages, random documents and random clusters (three seeds each; document and cluster draws stop at the first group that reaches the size). The translation memory (TM) returns the translation of the top-1 training passage of a character 3--5-gram TF-IDF index fitted on that split's training passages (the reader's own retrieval). It scores {{split_frozen}} under the frozen split, {{split_clusters}} ({{split_clusters_range}}) under random clusters, {{split_documents}} ({{split_documents_range}}) under random documents and {{split_units}} ({{split_units_range}}) under random passages (Table~\ref{tab:splits}): random passages add {{split_units_minus_frozen}} points before any model is trained. Even random clusters score {{split_clusters_minus_frozen}} above the frozen split, which also screens out near-copies the cluster rule misses and documents linked to training. The published random-split results \cite{gutherz,jones,wang} have no cluster-disjoint counterpart; Old Assyrian document-disjoint holdouts held 3.7\% exact source duplicates \cite{larosa}; in Egyptian→German translation, all 33 test documents of one published system were in its training data \cite{toutou}.
+
+\begin{table}[ht]
+\caption{Translation memory by split. \emph{Exact dup.}: the test passage's normalised source equals a training passage's; \emph{near}: otherwise top-1 similarity ≥ 0.8. \emph{Without dup.}: chrF++ on the other test passages. Intervals resample the frozen evidence clusters.}\label{tab:splits}
+%%TABLE:splits%%
+\end{table}
+
+\section{Human agreement}
+
+ORACC holds two independent modern translations of some texts (a pair of projects counts as independent unless more than half its text pairs agree at 90 sentence chrF++ or more). Scoring one against the other as if it were a system gives {{bar_expert}} on {{bar_n}} primary pairs. An older expert, Waterman's translations of Neo-Assyrian royal letters (\emph{RCAE}, 1930--36), scores {{older_expert}} against the modern edition of the same {{older_n}} letters. Against the edition, the reader scores {{bar_reader}} on the modern pairs, {{bar_reader_minus_expert}} over the second expert (Table~\ref{tab:human}). The margin is carried by passages with close parallels in training ({{bar_high_diff}} on {{bar_high_n}} pairs in band 4) and is not measurable on the {{bar_novel_n}} novel pairs ({{bar_novel_diff}}); the translation memory alone scores {{bar_tm_below_expert}} below the second expert. The reader matches the edition's wording where it has seen similar text. That is closeness to one reference, not parity with an expert; no blinded human judgement was made.
+
+\begin{table}[ht]
+\caption{Agreement with the modern edition, primary pairs, by the band of the pair's nearest training passage.}\label{tab:human}
+%%TABLE:human%%
+\end{table}
+
+\section{Systems}\label{sec:systems}
+
+The \emph{translation memory} is the translation of the reader's own top-1 retrieved passage from the shipped training passages. The \emph{adapted CNN} is the Akkademia model \cite{gutherz} adapted to this corpus; Akkademia's own training text covers a quarter of the development passages (on the {{dev_cnn_clean_n}} it does not cover it scores {{dev_cnn_clean_p}}), and it gave no output for {{cnn_empty_n}} primary development passages, which score as empty. \emph{ByT5-base} \cite{xue} was fine-tuned here on the training passages (source only, 4 beams).
+
+The \emph{reader} is Qwen3-4B-Base with a rank-16 LoRA adapter trained for two epochs on 123,384 of the training split's passages with their edition translations (the other 366 were not used as training targets) and on 15,020 untranslated ORACC passages translated by Claude Opus 5.5, from documents outside every held-out cluster (\S\ref{sec:ingredients} measures what they are worth). Its input is a header with the text's metadata, the nearest training passages from other clusters with their translations (retrieved by character 3--5-gram TF-IDF and added whole while they fit a 6,000-token prompt), dictionary entries for each word form (the three most frequent lemmatisations in training), and the passage; decoding is greedy, with an output bound set by the source length. At evaluation the parallels came from the whole training split. From the shipped pool, {{rebuild_n}} of the {{eval_inputs_n}} evaluated inputs rebuild exactly (\texttt{make check-prompts}); the others depended on the withdrawn passages, {{withdrawn_flagged_n}} of them by showing one as a parallel. With the full pool all of them rebuild.
+
+\emph{Claude Opus 5.5} translated a seeded 500-passage development sample ({{cl_n}} in the primary set) three ways: from the transliteration alone, with a 1,536-token context, and with the reader's own 6,000-token input, byte for byte.
+
+\section{Results}
+
+On the reserved test the reader scores {{rt_reader}} ({{rt_n}} passages; broad {{rt_broad_reader}}), {{rt_reader_minus_tm}} over the translation memory, and {{rt_reader_novel}} on the {{rt_novel_n}} novel passages. On development it scores {{dev_reader}}, {{dev_reader_minus_byt5_here}} over ByT5 trained on the same data ({{dev_reader_minus_byt5_here_novel}} on novel passages) and {{dev_reader_minus_cnn}} over the adapted CNN (Table~\ref{tab:systems}). Given the reader's input instead of the transliteration alone, Claude Opus 5.5 rises from {{claude_bare_p}} to {{claude_wide_p}} on its sample: much of the task is in the retrieved parallels and the dictionary.
+
+\begin{table}[ht]
+\caption{System results, chrF++ with 95\% cluster-bootstrap intervals; \emph{reader − system} is the paired difference.}\label{tab:systems}
+%%TABLE:systems%%
+\end{table}
+
+\section{Using the reader}
+
+\subsection*{How far to trust a line}
+The reader is best where its training data holds similar text, and it says so: with each translation it prints \texttt{nearest}, the retrieval score of its most similar training passage, and the band it falls in. On the reserved test, chrF++ rises from {{band1_rt}} in band 1 to {{band4_rt}} in band 4 (Table~\ref{tab:bands}), so the band is a usable reliability flag: band 4 output is usually close to what an editor wrote, band 1 output is a draft. Band 0 (no training passage shares a character n-gram) is mostly very short or broken lines.
+
+\subsection*{Period and genre}
+Table~\ref{tab:strata} breaks the reserved test down by period and by genre class (the first of letter, administrative, royal, scholarly, literary and religious whose keywords occur in the catalogue genre). Letters ({{genre_letter}}) and literary and religious texts ({{genre_literary_religious}}) are hardest; scholarly texts, mostly formulaic astronomy and omens, are easiest ({{genre_scholarly}}). Old Babylonian and Old Assyrian are thin in training, and their figures rest on few passages.
+
+\subsection*{What the output looks like}
+Six development passages drawn at random by a fixed rule (Appendix~\ref{app:examples}) show the typical case and the failures: names and formulae are reliable where training has them, broken lines are rendered with the edition's conventions, and without close parallels the reader paraphrases or repeats itself.
+
+\begin{table}[ht]
+\caption{chrF++ by the band of the nearest training passage (the reader's retrieval score).}\label{tab:bands}
+%%TABLE:bands%%
+\end{table}
+
+\begin{table}[ht]
+\caption{Reserved test, primary set, by period and by genre class.}\label{tab:strata}
+%%TABLE:strata%%
+\end{table}
+
+\section{What each ingredient is worth}\label{sec:ingredients}
+
+Table~\ref{tab:ablation} gives paired chrF++ differences on the tuning split, scored when the runs were made (these predictions are not in the release). At 1.7B, the retrieved parallels are worth {{abl_no_parallels}} and the dictionary {{abl_no_dictionary}}; the surrounding document lines cost {{abl_no_document}}, so the reader is not shown them. Ten times the editor data is worth {{abl_data_10x}}. Claude's translations of untranslated passages were worth about as much as editor translations at pilot scale ({{abl_claude_pilot}} for 5,940 of them, {{abl_editor_pilot}} for 6,000 more editor passages), and {{abl_claude_full}} at full data: the reader is in part a student of Claude. With them, 4B adds {{abl_size_4b}} over 1.7B and 8B nothing measurable ({{abl_size_8b}}); a second epoch adds {{abl_epoch2}}, and filling 6,000 tokens of parallels at inference instead of the 1,536 used in training adds {{abl_wide}}.
+
+\begin{table}[ht]
+\caption{Ablations on the tuning split; Δ is the paired chrF++ difference.}\label{tab:ablation}
+%%TABLE:ablation%%
+\end{table}
+
+\section{Limitations}
+
+\begin{itemize}
+\item The input is the edition's transliteration, not the tablet or a photograph.
+\item Mostly first millennium BCE: {{pool_share_na}} of the released training passages are Neo-Assyrian, {{pool_share_ob}} Old Babylonian and {{pool_share_oa}} Old Assyrian.
+\item One reference per passage, and an automatic metric that rewards the edition's wording: two modern experts agree at {{bar_expert}}.
+\item Contamination: ORACC is public, so Claude has probably seen it; in probes it followed a changed numeral in 95\% of 42 passages and recited nothing. The base model gains at most 3.8 points over a cipher of the source, and few-shot Qwen3-4B scores about the same as copying the source. (These probes, like Table~\ref{tab:ablation}, are not in the release.)
+\item Part of the training data is Claude's: 15,020 passages translated by Claude Opus 5.5.
+\item Broken text: outputs can contain restorations the source does not support.
+\item Few novel human pairs, and no blinded comparison by Assyriologists.
+\end{itemize}
+
+\section{Availability}
+
+Code, benchmark and scorer: \url{https://github.com/xttglobal/akkadian-reader}. There \texttt{python -m eval.verify} recomputes every number in Tables~\ref{tab:counts} and \ref{tab:human}--\ref{tab:strata} from the shipped predictions, \texttt{make splits} Table~\ref{tab:splits}, and \texttt{paper/} rebuilds this paper. Weights: attached to the repository's {{weights_tag}} release, and archived with this paper on Zenodo. The 15,020 Claude translations used in training are not released. Data, weights and this paper are under CC BY-SA 4.0, with ORACC's and each project's attribution; code under Apache 2.0.
+
+\begin{thebibliography}{9}
+\bibitem{gutherz} G.~Gutherz, S.~Gordin, L.~Sáenz, O.~Levy and J.~Berant, \emph{Translating Akkadian to English with neural machine translation}, PNAS Nexus \textbf{2} (2023), no.~5, pgad096.
+\bibitem{jones} D.~A. Jones and R.~Mitkov, \emph{Evaluating the performance of transformers in translating low-resource languages through Akkadian}, Proc.\ First Workshop on Comparative Performance Evaluation: From Rules to Language Models (2025), 39--47.
+\bibitem{wang} Z.~Wang, \emph{TabletCraft: bridging a 4,000-year cultural gap with bidirectional Akkadian NMT and cuneiform rendering}, C3NLP at ACL 2026, arXiv:2608.02609.
+\bibitem{larosa} F.~La Rosa, J.~Choi and K.~S.~H. Siu, \emph{What improves Akkadian machine translation, and what only seems to?}, Proc.\ 6th Workshop on Multilingual Representation Learning (2026), 135--150.
+\bibitem{toutou} A.~Toutou, A.~Harb and C.~Basta, \emph{Data contamination in neural hieroglyphic translation: a reproducibility study}, NLP4DH 2026, arXiv:2605.07453.
+\bibitem{xue} L.~Xue, A.~Barua, N.~Constant, R.~Al-Rfou, S.~Narang, M.~Kale, A.~Roberts and C.~Raffel, \emph{ByT5: towards a token-free future with pre-trained byte-to-byte models}, Transactions of the ACL \textbf{10} (2022), 291--306.
+\end{thebibliography}
+
+\appendix
+\section{Examples}\label{app:examples}
+
+Development passages in the Claude sample whose edition translation has 8 to 30 words, drawn with seed~0: one from each band, then two more from band~1 (\nolinkurl{paper/experiments/examples.py}). Transliterations and edition translations are the ORACC projects' (CC BY-SA), as aligned there; in Example~3 the edition's segment covers more of the line than the transliteration shows.
+
+%%TABLE:examples%%
+
+\end{document}

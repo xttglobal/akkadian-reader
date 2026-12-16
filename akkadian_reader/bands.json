@@ -1,0 +1,60 @@
+{
+ "edges": [
+  0.378,
+  0.54,
+  0.744
+ ],
+ "measured_on": "reserved test, primary set: chrF++ of this model against the edition, by band",
+ "bands": [
+  {
+   "band": 0,
+   "similarity": "no_neighbour",
+   "passages": 276,
+   "chrf": 79.88,
+   "interval": [
+    69.71,
+    88.05
+   ]
+  },
+  {
+   "band": 1,
+   "similarity": "<0.378",
+   "passages": 3741,
+   "chrf": 46.44,
+   "interval": [
+    44.77,
+    48.11
+   ]
+  },
+  {
+   "band": 2,
+   "similarity": "0.378-0.540",
+   "passages": 3855,
+   "chrf": 63.13,
+   "interval": [
+    61.05,
+    65.21
+   ]
+  },
+  {
+   "band": 3,
+   "similarity": "0.540-0.744",
+   "passages": 3667,
+   "chrf": 77.28,
+   "interval": [
+    75.24,
+    79.2
+   ]
+  },
+  {
+   "band": 4,
+   "similarity": ">=0.744",
+   "passages": 2957,
+   "chrf": 83.0,
+   "interval": [
+    81.56,
+    84.27
+   ]
+  }
+ ]
+}
